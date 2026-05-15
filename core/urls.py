@@ -23,7 +23,6 @@ from django.views.generic.base import RedirectView
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    # ⚠️ Shunchaki 'login.html' deb yozamiz, chunki u posts/templates/ ichida turibdi
     path('accounts/login/', auth_views.LoginView.as_view(template_name='login.html'), name='login'),
 
     path('accounts/', include('django.contrib.auth.urls')),
