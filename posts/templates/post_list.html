@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Postlar Ro'yxati</title>
+</head>
+<body>
+    <h2>Barcha Postlar</h2>
+
+    {% if perms.posts.add_post %}
+        <p><a href="{% url 'post_create' %}" style="background: green; color: white; padding: 8px; text-decoration: none;">Yangi Post Qo'shish</a></p>
+    {% endif %}
+
+    <hr>
+
+    {% for post in posts %}
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <h3>{{ post.title }}</h3>
+            <p>{{ post.content }}</p>
+
+            {% if perms.posts.change_post %}
+                <a href="{% url 'post_edit' post.pk %}" style="color: blue;">Tahrirlash</a>
+            {% endif %}
+
+            {% if perms.posts.delete_post %}
+                | <a href="{% url 'post_delete' post.pk %}" style="color: red;">O'chirish</a>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>Hozircha postlar yo'q.</p>
+    {% endfor %}
+</body>
+</html>

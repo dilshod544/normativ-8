@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Tizimga kirish</title>
+</head>
+<body>
+    <h2>Tizimga kirish (Normativ-7)</h2>
+
+    {% if form.errors %}
+        <p style="color: red;">Foydalanuvchi nomi yoki parol xato!</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Kirish</button>
+    </form>
+
+    <br>
+    <a href="{% url 'register' %}">Yangi akkaunt ochish (Register)</a>
+</body>
+</html>

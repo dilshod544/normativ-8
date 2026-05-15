@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Postni O'chirish</title>
+</head>
+<body>
+    <h2>Haqiqatdan ham "{{ post.title }}" postini o'chirmoqchimisiz?</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="background: red; color: white;">Ha, o'chirilsin</button>
+        <a href="{% url 'post_list' %}">Yo'q, bekor qilish</a>
+    </form>
+</body>
+</html>
