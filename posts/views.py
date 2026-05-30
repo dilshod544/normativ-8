@@ -5,7 +5,7 @@ from django.contrib.auth.models import Group
 from .models import Post
 from .forms import PostForm
 
-# 1. Ro'yxatdan o'tish (Register)
+
 def register_view(request):
     if request.method == 'POST':
         form = UserCreationForm(request.POST)
@@ -18,13 +18,13 @@ def register_view(request):
         form = UserCreationForm()
     return render(request, 'register.html', {'form': form})
 
-# 2. Postlar ro'yxati (List) - /posts/
+
 @login_required
 def post_list(request):
     posts = Post.objects.all()
     return render(request, 'post_list.html', {'posts': posts})
 
-# 3. Post yaratish (Create) - /posts/create/
+
 @login_required
 @permission_required('posts.add_post', raise_exception=True)
 def post_create(request):
@@ -37,7 +37,7 @@ def post_create(request):
         form = PostForm()
     return render(request, 'post_form.html', {'form': form})
 
-# 4. Post tahrirlash (Edit) - /posts/<id>/edit/
+
 @login_required
 @permission_required('posts.change_post', raise_exception=True)
 def post_edit(request, pk):
@@ -51,7 +51,7 @@ def post_edit(request, pk):
         form = PostForm(instance=post)
     return render(request, 'post_form.html', {'form': form})
 
-# 5. Post o'chirish (Delete) - /posts/<id>/delete/
+
 @login_required
 @permission_required('posts.delete_post', raise_exception=True)
 def post_delete(request, pk):
